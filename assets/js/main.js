@@ -268,14 +268,14 @@
     leadT: "Want an advisor to help you?", leadP: "Send your details and an advisor will contact you with your personalized proposal.",
     phName: "E.g. John Smith", phPhone: "E.g. (619) 555-0123", phEmail: "E.g. john@yourbusiness.com",
     name: "Name", phone: "WhatsApp or phone", email: "Email", send: "Send and get help from an advisor",
-    note: 'By sending you accept our <a href="{p}">privacy policy</a>. No spam.', priv: "privacy-policy.html",
+    note: 'By sending you accept our <a href="{p}">privacy policy</a>. No spam.', priv: "/en/privacy-policy",
     ok: "Done! We received your quote. An advisor will contact you very soon.", or: "Or if you prefer:",
     loading: "Loading quote tool…", close: "Close", dialog: "Free quote"
   } : {
     leadT: "¿Quieres que un asesor te ayude?", leadP: "Envía tus datos y un asesor te contacta con tu propuesta personalizada.",
     phName: "Ej. Juan Pérez", phPhone: "Ej. 664 123 4567", phEmail: "Ej. juan@tunegocio.com",
     name: "Nombre", phone: "WhatsApp o teléfono", email: "Correo", send: "Enviar y recibir asistencia de un asesor",
-    note: 'Al enviar aceptas nuestro <a href="{p}">aviso de privacidad</a>. Sin spam.', priv: "aviso-de-privacidad.html",
+    note: 'Al enviar aceptas nuestro <a href="{p}">aviso de privacidad</a>. Sin spam.', priv: "/aviso-de-privacidad",
     ok: "¡Listo! Recibimos tu cotización. Un asesor te contactará muy pronto.", or: "O si lo prefieres:",
     loading: "Cargando cotizador…", close: "Cerrar", dialog: "Cotiza gratis"
   };
@@ -548,9 +548,10 @@
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a.btn--quote, .drawer__cta a:not(.btn--wa), .mobile-cta a:not(.btn--wa)");
-    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
-    if (!/(cotizador|quote)\.html(#.*)?$/.test(a.getAttribute("href") || "")) return;
-    e.preventDefault(); closeMenu(); qmOpen(a.getAttribute("href"));
+    if (!a || !a.hasAttribute("href") || e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
+    var url = new URL(a.href);
+    if (url.origin !== location.origin || !/^\/(?:cotizador|en\/quote)(?:\.html)?$/.test(url.pathname)) return;
+    e.preventDefault(); closeMenu(); qmOpen(url.href);
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") qmClose(); });
 
